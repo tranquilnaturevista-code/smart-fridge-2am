@@ -20,6 +20,8 @@ LINE = (
 
 
 def main():
+    # Gate guard: the bounty accepts exactly one line of 1-180 characters.
+    assert 1 <= len(LINE) <= 180 and "\n" not in LINE and LINE.strip()
     out = os.environ.get("ENTRY_OUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
